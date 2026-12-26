@@ -51,7 +51,6 @@
 	<define name="LUA_ALLOWED" unless="web"/>
 	<define name="ACHIEVEMENTS_ALLOWED" />
 	<define name="VIDEOS_ALLOWED" unless="32bits"/>
-    <define name="VIDEOS_ALLOWED" unless="android"/>
 	<define name="PSYCH_WATERMARKS"/> <!-- DELETE THIS TO REMOVE WATERMARKS ON TITLE SCREEN -->
     <define name="MOBILE_CONTROLS_ALLOWED" if="mobile"/> <!--Fuck you stupid controls code -->
 
@@ -128,7 +127,7 @@
 	<haxelib name="faxe" if='switch'/>
 	<!--<haxelib name="polymod"/> -->
 	<haxelib name="discord_rpc" if="desktop"/>
-	<!-- <haxelib name="extension-webm" if="VIDEOS_ALLOWED android"/> -->
+    <haxelib name="extension-webm" if="VIDEOS_ALLOWED android"/>
 	<!-- <haxelib name="hxcpp-debug-server" if="desktop"/> -->
 
     <config:android permission="android.permission.READ_EXTERNAL_STORAGE" if="android"/>
@@ -182,4 +181,8 @@
 
 	<!--Place custom nodes like icons here (higher priority to override the HaxeFlixel icon)-->
 	
-	<icon path="art
+	<icon path="art/icon16.png" size='16'/>
+	<icon path="art/icon32.png" size='32'/>
+	<icon path="art/icon64.png" size='64'/>
+	<icon path="art/iconOG.png" />
+</project>
