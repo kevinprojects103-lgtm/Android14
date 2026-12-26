@@ -50,7 +50,8 @@
 	<define name="MODS_ALLOWED" unless="web"/>
 	<define name="LUA_ALLOWED" unless="web"/>
 	<define name="ACHIEVEMENTS_ALLOWED" />
-	<define name="VIDEOS_ALLOWED" unless="32bits || android"/>
+	<define name="VIDEOS_ALLOWED" unless="32bits"/>
+    <define name="VIDEOS_ALLOWED" unless="android"/>
 	<define name="PSYCH_WATERMARKS"/> <!-- DELETE THIS TO REMOVE WATERMARKS ON TITLE SCREEN -->
     <define name="MOBILE_CONTROLS_ALLOWED" if="mobile"/> <!--Fuck you stupid controls code -->
 
