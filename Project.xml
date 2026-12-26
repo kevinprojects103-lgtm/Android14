@@ -133,6 +133,11 @@
     <config:android permission="android.permission.READ_EXTERNAL_STORAGE" if="android"/>
     <config:android permission="android.permission.WRITE_EXTERNAL_STORAGE" if="android"/>
     <config:android permission="android.permission.MANAGE_EXTERNAL_STORAGE" if="android"/>
+    <!-- Android 14+: instala normal, aceita mods e grava o áudio interno -->
+    <config:android target-sdk-version="29" if="android"/>
+    <config:android minimum-sdk-version="21" if="android"/>
+    <config:android build-tools-version="30.0.3" if="android"/>
+    <android extension="org.haxe.extension.PsychAndroid" if="android"/>
 
 	<!-- <haxelib name="markdown" /> -->
 	<!-- <haxelib name="HtmlParser" /> -->
