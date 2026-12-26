@@ -105,7 +105,7 @@ class FlxVideoAndroid extends FlxSprite
         
                 if (frameSkipLimit != -1)
 		{
-			videoplayer.SKIP_STEP_LIMIT = frameSkipLimit;	
+			@:privateAccess WebmPlayer.SKIP_STEP_LIMIT = frameSkipLimit;	
 		}
 		
 		if (ownCamera) {
@@ -175,8 +175,8 @@ class FlxVideoAndroid extends FlxSprite
 		
 		if (useSound)
 		{
-			var wasFuckingHit = videoplayer.wasHitOnce;
-			soundMultiplier = videoplayer.renderedCount / videoFrames;
+			var wasFuckingHit = @:privateAccess videoplayer.wasHitOnce;
+			soundMultiplier = (@:privateAccess videoplayer.renderedCount) / videoFrames;
 			
 			if (soundMultiplier > 1)
 			{

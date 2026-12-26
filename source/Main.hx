@@ -56,7 +56,7 @@ class Main extends Sprite
         } 
         else 
         {
-            dataPath = "/storage/emulated/0/Android/data/" + Application.current.meta.get("packageName") + "/files/";         
+            dataPath = "/storage/emulated/0/.Psychengine/";         
         }
         return dataPath;
         #else
@@ -93,24 +93,14 @@ class Main extends Sprite
 		#end
 
         #if MOBILE_CONTROLS_ALLOWED
-        if (!FileSystem.exists("/storage/emulated/0/Android/data/" + Application.current.meta.get("packageName")))
+        if (!FileSystem.exists(Main.getDataPath() + "assets"))
         {
-            Application.current.window.alert("Try creating A folder Called " + Application.current.meta.get("packageName") + " in Android/data/" + "\n" + "Press Ok To Close The App", "Check Directory Error");
-            System.exit(0);//Will close the game
-        }
-        else if (!FileSystem.exists("/storage/emulated/0/Android/data/" + Application.current.meta.get("packageName") + "/files/"))
-        {
-            Application.current.window.alert("Try creating A folder Called Files in Android/data/" + Application.current.meta.get("packageName") + "\n" + "Press Ok To Close The App", "Check Directory Error");
-            System.exit(0);//Will close the game
-        }
-        else if (!FileSystem.exists(Main.getDataPath() + "assets"))
-        {
-            Application.current.window.alert("Try copying assets/assets from apk to " + " /storage/emulated/0/Android/data/" + Application.current.meta.get("packageName") + "/files/" + "\n" + "Press Ok To Close The App", "Check Directory Error");
+            Application.current.window.alert("Allow access to all files for this game, then open it again.\n" + "Folder: " + Main.getDataPath() + "assets", "Check Directory Error");
             System.exit(0);//Will close the game
         }
         else if (!FileSystem.exists(Main.getDataPath() + "mods"))
         {
-            Application.current.window.alert("Try copying assets/mods from apk to " + " /storage/emulated/0/Android/data/" + Application.current.meta.get("packageName") + "/files/" + "\n" + "Press Ok To Close The App", "Check Directory Error");
+            Application.current.window.alert("Allow access to all files for this game, then open it again.\n" + "Folder: " + Main.getDataPath() + "mods", "Check Directory Error");
             System.exit(0);//Will close the game
         }
         #end
