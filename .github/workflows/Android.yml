@@ -73,10 +73,10 @@ jobs:
           haxelib install hscript 2.4.0 --quiet
           # estas 3 não são usadas no Android: se o repositório sumir, segue o build
           haxelib git faxe https://github.com/uhrobots/faxe --quiet || true
-          haxelib git polymod https://github.com/MasterEric/polymod.git --quiet || true
+          haxelib git polymod https://github.com/FunkinCrew/polymod.git --quiet || true
           haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc --quiet || true
           haxelib git linc_luajit https://github.com/Daninnocent/linc_luajit.git --quiet
-          haxelib git extension-webm https://github.com/jigsaw-4277821/extension-webm.git --quiet || haxelib git extension-webm https://github.com/Sirox228/extension-webm.git --quiet
+          haxelib git extension-webm https://github.com/HaxeExtension/extension-webm.git --quiet || true
           # garante que nenhuma dependência trocou as versões
           haxelib set lime 7.9.0 --always
           haxelib set openfl 9.1.0 --always
