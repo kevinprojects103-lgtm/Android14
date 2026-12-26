@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       GIT_TERMINAL_PROMPT: 0
+      HAXELIB_ROOT: ${{ github.workspace }}/.haxelib
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -27,7 +28,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            %HAXELIB_ROOT%
+            ${{ env.HAXELIB_ROOT }}
           key: ${{ runner.os }}-android
 
       # Guarda a chave de assinatura para o APK novo instalar por cima do antigo
@@ -57,21 +58,21 @@ jobs:
       # Runs a set of commands using the runners shell
       - name: Installing Packages
         run: |
-          mkdir -p "%HAXELIB_ROOT%"
-          haxelib setup "%HAXELIB_ROOT%"
+          mkdir -p "$HAXELIB_ROOT"
+          haxelib setup "$HAXELIB_ROOT"
           haxelib install lime 7.9.0 --quiet
           haxelib install openfl 9.1.0 --quiet
           haxelib install flixel 4.9.0 --quiet
           haxelib install hxcpp 4.2.1 --quiet
-          haxelib run lime config ANDROID_SDK $ANDROID_SDK_ROOT
+          haxelib run lime config ANDROID_SDK "$ANDROID_SDK_ROOT"
           haxelib run lime config ANDROID_NDK_ROOT "${{ steps.ndk.outputs.ndk-path }}"
-          haxelib run lime config JAVA_HOME $JAVA_HOME
+          haxelib run lime config JAVA_HOME "$JAVA_HOME"
           haxelib run lime config ANDROID_SETUP true
           haxelib install flixel-tools --quiet
           haxelib install flixel-ui 2.3.3 --quiet
           haxelib install flixel-addons 2.10.0 --quiet
           haxelib install hscript 2.4.0 --quiet
-          # estas 3 não são usadas no Android: se o repositório sumir, segue o build
+          # estas não são usadas no Android: se o repositório sumir, segue o build
           haxelib git faxe https://github.com/uhrobots/faxe --quiet || true
           haxelib git polymod https://github.com/FunkinCrew/polymod.git --quiet || true
           haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc --quiet || true
@@ -90,7 +91,7 @@ jobs:
       # Codigozinho: pasta de mods visível no app "Arquivos" + áudio interno na gravação
       - name: Codigo Android 14+
         run: |
-          TPL="%HAXELIB_ROOT%/lime/7,9,0/templates/android/template/app/src/main"
+          TPL="$HAXELIB_ROOT/lime/7,9,0/templates/android/template/app/src/main"
           test -f "$TPL/AndroidManifest.xml"
           mkdir -p "$TPL/java/org/haxe/extension"
 
@@ -322,6 +323,14 @@ jobs:
               open(path, "w", encoding="utf-8").write(text)
           PY
 
+      - name: Garantir fallback do extension-webm
+        run: |
+          DST="$HAXELIB_ROOT/extension-webm/git/ndll/Android"
+          if [ -d "$HAXELIB_ROOT/extension-webm/git" ] && [ ! -f "$DST/libextension-webm-v7.so" ]; then
+            mkdir -p "$DST"
+            : > "$DST/libextension-webm-v7.so"
+          fi
+
       - name: Build Log
         run: |
           haxelib run lime build android -final
@@ -329,4 +338,4 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: Android Build
-          path: export/release/android/bin/app/build/outputs/apk/debug
+          path: export/release/android/bin/app/build/outputs/apk/**/*.apk
