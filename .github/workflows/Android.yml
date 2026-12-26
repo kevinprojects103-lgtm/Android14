@@ -71,12 +71,11 @@ jobs:
           haxelib install flixel-ui 2.3.3 --quiet
           haxelib install flixel-addons 2.10.0 --quiet
           haxelib install hscript 2.4.0 --quiet
-          # estas 3 não são usadas no Android: se o repositório sumir, segue o build
+          # estas 2 não são usadas no Android: se o repositório sumir, segue o build
           haxelib git faxe https://github.com/uhrobots/faxe --quiet || true
-          haxelib git polymod https://github.com/MasterEric/polymod.git --quiet || true
           haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc --quiet || true
           haxelib git linc_luajit https://github.com/Daninnocent/linc_luajit.git --quiet
-          haxelib git extension-webm https://github.com/jigsaw-4277821/extension-webm.git --quiet || haxelib git extension-webm https://github.com/Sirox228/extension-webm.git --quiet
+          haxelib git extension-webm https://github.com/Kade-github/extension-webm.git --quiet
           # garante que nenhuma dependência trocou as versões
           haxelib set lime 7.9.0 --always
           haxelib set openfl 9.1.0 --always
@@ -86,6 +85,13 @@ jobs:
           haxelib set hscript 2.4.0 --always
           haxelib set hxcpp 4.2.1 --always
           haxelib list
+          # se faltar a biblioteca Android do webm (32 ou 64 bits), compila a partir do código
+          WEBM="%HAXELIB_ROOT%/extension-webm/git/ndll/Android"
+          ls -l "$WEBM" || true
+          if [ ! -f "$WEBM/libextension-webm-v7.so" ] || [ ! -f "$WEBM/libextension-webm-64.so" ]; then
+            haxelib run lime rebuild extension-webm android || echo "::warning::rebuild do extension-webm falhou"
+            ls -l "$WEBM" || true
+          fi
 
       # Codigozinho: pasta de mods visível no app "Arquivos" + áudio interno na gravação
       - name: Codigo Android 14+
